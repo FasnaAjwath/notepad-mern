@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import axios from 'axios'
+import api from '../api'
 
 function Dashboard() {
   const navigate = useNavigate()
@@ -15,7 +15,7 @@ function Dashboard() {
 
   const getNotes = async () => {
     try {
-      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/notes`, {
+      const res = await api.get('/api/notes', {
         headers: { authorization: token }
       })
       setNotes(res.data)
@@ -27,7 +27,7 @@ function Dashboard() {
   const addNote = async (e) => {
     e.preventDefault()
     try {
-      await axios.post(`${import.meta.env.VITE_API_URL}/api/notes`, { title, content }, {
+      await api.post('/api/notes', { title, content }, {
         headers: { authorization: token }
       })
       setTitle('')
@@ -40,7 +40,7 @@ function Dashboard() {
 
   const deleteNote = async (id) => {
     try {
-      await axios.delete(`${import.meta.env.VITE_API_URL}/api/notes/${id}`, {
+      await api.delete(`/api/notes/${id}`, {
         headers: { authorization: token }
       })
       getNotes()
@@ -58,7 +58,7 @@ function Dashboard() {
   const updateNote = async (e) => {
     e.preventDefault()
     try {
-      await axios.put(`${import.meta.env.VITE_API_URL}/api/notes/${editId}`,
+      await api.put(`/api/notes/${editId}`,
       { title: editTitle, content: editContent }, {
         headers: { authorization: token }
       })

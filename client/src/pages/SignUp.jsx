@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import axios from 'axios'
+import api from '../api'
 
 function SignUp() {
   const navigate = useNavigate()
@@ -24,7 +24,7 @@ function SignUp() {
       return
     }
     try {
-      await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/register`, formData)
+      await api.post('/api/auth/register', formData)
       navigate('/signin')
     } catch (err) {
       setError(err.response?.data?.message || 'Something went wrong')
